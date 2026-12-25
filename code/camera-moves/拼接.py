@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""拼接.py 输出.mp4 —— 各段画面直接拼（不重压），声音用每段的 voice.wav + sfx.wav 无损拼好，再两遍 loudnorm 到 −14 LUFS。"""
+"""拼接.py 输出.mp4 —— 各段画面直接拼（不重压），声音用每段的 voice.wav + sfx.wav 无损拼好，再两遍 loudnorm 到 −14 LUFS（占位素材没声音，就不调响度）。"""
 import json, os, re, subprocess, sys
 import numpy as np, wave
 HERE = os.path.dirname(os.path.abspath(__file__)); FF, FP = "ffmpeg", "ffprobe"
@@ -17,6 +17,6 @@ mix = np.concatenate(aud)
 with wave.open(HERE + "/mix.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
 N = "loudnorm=I=-14:TP=-1.5:LRA=11"
 r = subprocess.run([FF, "-hide_banner", "-i", HERE + "/mix.wav", "-af", N + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j = json.loads(re.findall(r"\{[^{}]*\}", r)[-1])
-af = N + f":measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+af = "anull" if "inf" in j["input_i"] else N + f":measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
 subprocess.run([FF, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", HERE + "/list.txt", "-i", HERE + "/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sys.argv[1]], check=True)
 print("总长", tot / 30, "原响度", j["input_i"])

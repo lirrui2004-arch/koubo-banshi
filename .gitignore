@@ -2,6 +2,7 @@
 .tmp/
 __pycache__/
 node_modules/
+.hyperframes/
 # 跑代码时生成的
 code/*/index.html
 code/*/voice.wav
@@ -11,6 +12,8 @@ code/*/out*.mp4
 code/camera-moves/parts*
 code/camera-moves/wall.png
 code/camera-moves/wsh.png
+code/camera-moves/list.txt
+code/camera-moves/mix.wav
 # 占位素材，或者你自己的素材
 code/*/clips/
 code/*/*.mp4
