@@ -1,0 +1,19 @@
+.DS_Store
+.tmp/
+__pycache__/
+node_modules/
+# 跑代码时生成的
+code/*/index.html
+code/*/voice.wav
+code/*/sfx.wav
+code/*/事件.json
+code/*/out*.mp4
+code/camera-moves/parts*
+code/camera-moves/wall.png
+code/camera-moves/wsh.png
+# 占位素材，或者你自己的素材
+code/*/clips/
+code/*/*.mp4
+code/*/*.jpg
+code/*/tb_*.png
+code/*/models/
